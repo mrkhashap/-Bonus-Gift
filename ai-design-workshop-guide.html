@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 AI & Design Workshop Resource Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --bg: #f5f7ff;
+    --blue-50: #eef2ff;
+    --blue-100: #e0e7ff;
+    --blue-200: #c7d2fe;
+    --blue-400: #818cf8;
+    --blue-500: #6366f1;
+    --blue-600: #4f46e5;
+    --purple-50: #faf5ff;
+    --purple-100: #f3e8ff;
+    --purple-200: #e9d5ff;
+    --purple-400: #c084fc;
+    --purple-500: #a855f7;
+    --purple-600: #9333ea;
+    --teal-50: #f0fdfa;
+    --teal-100: #ccfbf1;
+    --teal-400: #2dd4bf;
+    --teal-500: #14b8a6;
+    --amber-50: #fffbeb;
+    --amber-100: #fef3c7;
+    --amber-500: #f59e0b;
+    --pink-50: #fdf2f8;
+    --pink-100: #fce7f3;
+    --pink-500: #ec4899;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-sm: 0 1px 3px rgba(99,102,241,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(99,102,241,0.10), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 40px rgba(99,102,241,0.13), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-hover: 0 16px 48px rgba(99,102,241,0.18), 0 6px 16px rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--gray-700);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Download Button ── */
+  .download-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .download-bar span {
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--blue-500), var(--purple-500));
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+
+  .btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(99,102,241,0.45);
+  }
+
+  .btn-download:active {
+    transform: translateY(0);
+  }
+
+  /* ── Main wrapper ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 72px 20px 56px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--blue-50), var(--purple-100));
+    border: 1px solid var(--blue-200);
+    color: var(--blue-600);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--blue-600) 0%, var(--purple-600) 60%, var(--pink-500) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--gray-500);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-400), var(--purple-400));
+    border-radius: 2px;
+    margin: 28px auto 0;
+  }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 52px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-icon {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+
+  /* ── Card Grid ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .card-grid.three-col {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    transition: all 0.28s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent, linear-gradient(90deg, var(--blue-400), var(--purple-400)));
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--blue-200);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+    background: var(--icon-bg, var(--blue-50));
+  }
+
+  .card-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+  }
+
+  .card-author {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--gray-500);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-500);
+    text-decoration: none;
+    transition: color 0.2s, gap 0.2s;
+  }
+
+  .card-link:hover {
+    color: var(--purple-600);
+    gap: 10px;
+  }
+
+  .card-link i {
+    font-size: 11px;
+    transition: transform 0.2s;
+  }
+
+  .card-link:hover i {
+    transform: translate(2px, -2px);
+  }
+
+  /* ── Book cards ── */
+  .card.book {
+    --accent: linear-gradient(90deg, var(--teal-400), var(--blue-400));
+  }
+
+  .card.book .card-icon-wrap {
+    background: var(--teal-50);
+  }
+
+  /* ── YouTube cards ── */
+  .card.yt {
+    --accent: linear-gradient(90deg, #ff5c5c, var(--pink-500));
+  }
+
+  .card.yt .card-icon-wrap {
+    background: var(--pink-50);
+  }
+
+  /* ── Quote Block ── */
+  .quote-block {
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--purple-50) 50%, var(--pink-50) 100%);
+    border: 1px solid var(--purple-200);
+    border-radius: var(--radius-xl);
+    padding: 44px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    font-family: 'Sora', sans-serif;
+    font-size: 120px;
+    font-weight: 700;
+    color: var(--purple-200);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(17px, 3vw, 23px);
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto 24px;
+  }
+
+  .closing-text {
+    font-size: 16px;
+    color: var(--gray-500);
+    line-height: 1.9;
+  }
+
+  .closing-text strong {
+    color: var(--blue-600);
+    font-weight: 600;
+  }
+
+  /* ── Tags / pill badges ── */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 50px;
+    margin-top: 6px;
+  }
+
+  .tag.blue { background: var(--blue-100); color: var(--blue-600); }
+  .tag.purple { background: var(--purple-100); color: var(--purple-600); }
+  .tag.teal { background: var(--teal-100); color: var(--teal-500); }
+  .tag.amber { background: var(--amber-100); color: var(--amber-500); }
+
+  /* ── Section divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin: 52px 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--gray-200);
+    background: var(--white);
+    margin-top: 32px;
+  }
+
+  footer p {
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+
+  footer p span {
+    color: #e05c7a;
+  }
+
+  /* ── Floating decorations ── */
+  .hero-dots {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-dots.left { top: 0; left: -60px; }
+  .hero-dots.right { top: 40px; right: -60px; width: 160px; height: 160px; background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%); }
+
+  /* ── Print / PDF overrides ── */
+  @media print {
+    .download-bar { display: none !important; }
+    body { background: white; }
+    .card { break-inside: avoid; }
+    .section { break-inside: avoid; }
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 12px 36px; }
+    .quote-block { padding: 32px 24px; }
+    .quote-block::before { font-size: 80px; }
+    .card-grid, .card-grid.three-col { grid-template-columns: 1fr; }
+    .download-bar { padding: 10px 16px; }
+    .download-bar span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky download bar -->
+<div class="download-bar">
+  <span>Save this guide for later 👇</span>
+  <button class="btn-download" onclick="downloadPDF()">
+    <i class="fa-solid fa-file-arrow-down"></i> Download PDF
+  </button>
+</div>
+
+<!-- Main content (this div gets exported) -->
+<div id="guide-content">
+
+  <div class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-dots left"></div>
+      <div class="hero-dots right"></div>
+      <div class="hero-badge">
+        <i class="fa-solid fa-gift"></i> Workshop Resource Guide
+      </div>
+      <h1>🎁 A Gift for Those Who<br>Stayed Until the End</h1>
+      <p>Resources to help you learn AI, improve your design skills, and become more productive.</p>
+      <div class="hero-divider"></div>
+    </section>
+
+    <!-- AI Learning -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">🚀</span>
+        <h2 class="section-title">AI Learning Resources</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon-wrap" style="background: var(--blue-50);">🧠</div>
+          <div class="card-title">Elements of AI</div>
+          <div class="card-desc">A beginner-friendly course that explains artificial intelligence concepts without requiring a technical background.</div>
+          <div class="tag blue"><i class="fa-solid fa-graduation-cap"></i> Free Course</div><br>
+          <a href="https://www.elementsofai.com" target="_blank" class="card-link">
+            elementsofai.com <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+        <div class="card">
+          <div class="card-icon-wrap" style="background: var(--purple-50);">🤖</div>
+          <div class="card-title">DeepLearning.AI</div>
+          <div class="card-desc">One of the best platforms for learning AI, Prompt Engineering, Generative AI, and modern AI tools.</div>
+          <div class="tag purple"><i class="fa-solid fa-star"></i> Highly Recommended</div><br>
+          <a href="https://www.deeplearning.ai" target="_blank" class="card-link">
+            deeplearning.ai <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- AI Tools -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">🛠️</span>
+        <h2 class="section-title">AI Tools</h2>
+      </div>
+      <div class="card-grid three-col">
+        <div class="card">
+          <div class="card-icon-wrap" style="background: #f0f9ff;">📒</div>
+          <div class="card-title">NotebookLM</div>
+          <div class="card-desc">Google's AI-powered research assistant that can summarize documents, create study notes, answer questions, and generate audio overviews from your sources.</div>
+          <div class="tag teal"><i class="fa-brands fa-google"></i> Google</div><br>
+          <a href="https://notebooklm.google" target="_blank" class="card-link">
+            notebooklm.google <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+        <div class="card">
+          <div class="card-icon-wrap" style="background: var(--amber-50);">⚗️</div>
+          <div class="card-title">Google AI Studio</div>
+          <div class="card-desc">A powerful environment for experimenting with Gemini models, prompts, and AI workflows.</div>
+          <div class="tag amber"><i class="fa-solid fa-flask"></i> Experimental</div><br>
+          <a href="https://aistudio.google.com" target="_blank" class="card-link">
+            aistudio.google.com <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+        <div class="card">
+          <div class="card-icon-wrap" style="background: var(--purple-50);">🗺️</div>
+          <div class="card-title">Mindtrip AI</div>
+          <div class="card-desc">An AI-powered planning and research assistant that helps organize information, ideas, and projects.</div>
+          <div class="tag purple"><i class="fa-solid fa-lightbulb"></i> Planning</div><br>
+          <a href="https://mindtrip.ai" target="_blank" class="card-link">
+            mindtrip.ai <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Books -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">📚</span>
+        <h2 class="section-title">Recommended Books</h2>
+      </div>
+      <div class="card-grid three-col">
+        <div class="card book">
+          <div class="card-icon-wrap" style="background: var(--teal-50);">✏️</div>
+          <div class="card-author">Austin Kleon</div>
+          <div class="card-title">Steal Like an Artist</div>
+          <div class="card-desc">Learn how creativity comes from collecting ideas, combining influences, and developing your own style.</div>
+          <div class="tag teal"><i class="fa-solid fa-palette"></i> Creativity</div>
+        </div>
+        <div class="card book">
+          <div class="card-icon-wrap" style="background: var(--blue-50);">📢</div>
+          <div class="card-author">Austin Kleon</div>
+          <div class="card-title">Show Your Work</div>
+          <div class="card-desc">Learn how to share your work, build an audience, and showcase your creative process.</div>
+          <div class="tag blue"><i class="fa-solid fa-share-nodes"></i> Personal Brand</div>
+        </div>
+        <div class="card book">
+          <div class="card-icon-wrap" style="background: var(--purple-50);">🎨</div>
+          <div class="card-author">Don Norman</div>
+          <div class="card-title">The Design of Everyday Things</div>
+          <div class="card-desc">A classic book that teaches the principles of good design and user-centered thinking.</div>
+          <div class="tag purple"><i class="fa-solid fa-compass-drafting"></i> Design Classic</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- YouTube -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">🎥</span>
+        <h2 class="section-title">Recommended YouTube Channels</h2>
+      </div>
+      <div class="card-grid three-col">
+        <div class="card yt">
+          <div class="card-icon-wrap" style="background: var(--pink-50);">▶️</div>
+          <div class="card-title">DeepLearningAI</div>
+          <div class="card-desc">High-quality AI education, tutorials, and interviews from one of the most trusted names in AI learning.</div>
+          <a href="https://www.youtube.com/@DeepLearningAI" target="_blank" class="card-link">
+            Visit Channel <i class="fa-brands fa-youtube"></i>
+          </a>
+        </div>
+        <div class="card yt">
+          <div class="card-icon-wrap" style="background: var(--pink-50);">▶️</div>
+          <div class="card-title">Google Developers</div>
+          <div class="card-desc">Official Google content covering AI, development, and emerging technologies from the source.</div>
+          <a href="https://www.youtube.com/@GoogleDevelopers" target="_blank" class="card-link">
+            Visit Channel <i class="fa-brands fa-youtube"></i>
+          </a>
+        </div>
+        <div class="card yt">
+          <div class="card-icon-wrap" style="background: var(--pink-50);">▶️</div>
+          <div class="card-title">Two Minute Papers</div>
+          <div class="card-desc">Simple, accessible explanations of cutting-edge AI research and breakthroughs — in about two minutes each.</div>
+          <a href="https://www.youtube.com/@TwoMinutePapers" target="_blank" class="card-link">
+            Visit Channel <i class="fa-brands fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Final Advice -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">💡</span>
+        <h2 class="section-title">Final Advice</h2>
+      </div>
+      <div class="quote-block">
+        <p class="quote-text">"AI won't replace creative people. Creative people who use AI will replace those who don't."</p>
+        <p class="closing-text">
+          Keep learning. Keep building. <strong>Keep creating.</strong><br>
+          Your future skills are being built one day at a time. 🌱
+        </p>
+      </div>
+    </section>
+
+  </div><!-- /page -->
+
+  <footer>
+    <p>Made with ❤️ for future AI-powered creators.</p>
+  </footer>
+
+</div><!-- /guide-content -->
+
+<script>
+function downloadPDF() {
+  const btn = document.querySelector('.btn-download');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating PDF...';
+  btn.disabled = true;
+
+  const el = document.getElementById('guide-content');
+
+  const opt = {
+    margin: [0, 0],
+    filename: 'AI-Design-Workshop-Resource-Guide.pdf',
+    image: { type: 'jpeg', quality: 0.97 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      scrollY: 0
+    },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+
+  html2pdf().set(opt).from(el).save().then(() => {
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Downloaded!';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa-solid fa-file-arrow-down"></i> Download PDF';
+      btn.disabled = false;
+    }, 3000);
+  }).catch(() => {
+    btn.innerHTML = '<i class="fa-solid fa-file-arrow-down"></i> Download PDF';
+    btn.disabled = false;
+  });
+}
+</script>
+
+</body>
+</html>
